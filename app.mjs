@@ -17,7 +17,7 @@ function showPart(index){
  selected=part?index:null
  interval.dataset.kind=part?(part.closed?'closed':'gap'):'hint'
  if(!part){
-  interval.textContent='Zeitfenster mit Maus, Fingertipp oder Pfeiltasten ansehen'
+  interval.textContent=''
   return
  }
  const start=part.closed?Math.floor(part.a/m)*m:Math.ceil(part.a/m)*m
