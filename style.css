@@ -70,8 +70,3 @@ a{color:#125672}
 header b{line-height:1.35}footer,main{overflow-wrap:anywhere}h1{font-size:clamp(23px,5vw,30px)}@media(max-width:425px){header span{display:none}header b{font-size:15px}}
 
 .licenses nav{padding-top:18px}.licenses section{font-size:16px;line-height:1.55}.licenses a{text-underline-offset:2px}.licenses li{margin-bottom:12px}
-.timing{margin-bottom:16px;border-bottom:1px solid #d5dfe6;padding-bottom:14px}
-.timing input{display:block;width:100%;margin-top:5px}
-.timing button{margin-bottom:5px}
-#timingLabel{white-space:nowrap;color:#446273}
-#timingInfo{font-size:13px;color:#42596b}

@@ -57,7 +57,7 @@ const assert=require('node:assert/strict')
   await p.waitForFunction(()=>document.querySelector('#source').textContent.includes('fehlgeschlagen'))
   assert.equal(await state(),'sleep')
   broken=false
-  await p.goto(url+'?weg=12')
+  await p.goto(url+'?weg=12&vor=0&nach=0')
   await p.waitForSelector('[data-state=closed]')
   await p.tap('#refresh')
   await p.waitForFunction(()=>!document.querySelector('#refresh').disabled)

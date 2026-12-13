@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Fasanerie Schranken Monitor</title>
+  <defs>
+    <pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <rect width="12" height="12" fill="white"/>
+      <rect width="7" height="12" fill="#db4244"/>
+    </pattern>
+  </defs>
+  <rect x="1.5" y="11.5" width="29" height="9" rx="2" fill="url(#stripes)" stroke="#982e30" stroke-width=".6" transform="rotate(-25 16 16)"/>
+</svg>

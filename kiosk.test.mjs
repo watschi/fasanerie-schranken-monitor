@@ -15,6 +15,6 @@ test('Kiosk begrenzt den Weg und unterstützt Zeiten über Mitternacht',()=>{
  assert.equal(settings('?weg=65').walk,5)
  assert.equal(settings('?zeiten=25:30-33:00').slots,null)
 })
-test('Kiosk übernimmt die Schrankenzeiten aus dem Link',()=>{
- assert.deepEqual(settings('?weg=6&vor=150&nach=55').offsets,{before:150000,after:55000})
+test('Kiosk ignoriert frühere Vor- und Nachlaufparameter',()=>{
+ assert.deepEqual(settings('?weg=6&vor=150&nach=55'),settings('?weg=6'))
 })

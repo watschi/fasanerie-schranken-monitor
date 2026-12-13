@@ -7,35 +7,7 @@ function el(tag,text){
  e.textContent=text
  return e
 }
-let offsets=timing(new URLSearchParams(location.search))
-function updateTiming(){
- $('vor').value=offsets.before/1000
- $('nach').value=offsets.after/1000
- $('timingLabel').textContent=$('vor').value+' s / '+$('nach').value+' s'
- $('kioskLink').href='/kiosk?vor='+$('vor').value+'&nach='+$('nach').value
-}
-function applyTiming(reset){
- const url=new URL(location.href)
- if(reset){
-  url.searchParams.delete('vor')
-  url.searchParams.delete('nach')
- }else{
-  if($('vor').valueAsNumber+$('nach').valueAsNumber===0){
-   $('timingInfo').textContent='Mindestens ein Wert muss größer als null sein. Bisherige Werte bleiben aktiv.'
-   return
-  }
-  for(const key of ['vor','nach'])url.searchParams.set(key,$(key).valueAsNumber)
- }
- history.replaceState(null,'',url)
- offsets=timing(url.searchParams)
- pinned=null
- updateTiming()
- $('timingInfo').textContent=reset?'Standardwerte wieder aktiv.':'Übernommen. Den Seitenlink als Lesezeichen speichern, um die Einstellung zu behalten.'
- render()
-}
-$('timingForm').onsubmit=e=>{e.preventDefault();applyTiming(false)}
-$('resetTiming').onclick=()=>applyTiming(true)
-updateTiming()
+let offsets=timing()
 let data,manual=[],demo=false,busy=false,error='',offset=0,request
 const now=()=>Date.now()+offset
 const bar=$('bar'),interval=$('interval')
@@ -164,6 +136,7 @@ async function refresh(manualRequest=false){
   const result=await r.json()
   if(request!==ctrl)return
   offset=result.now-Date.now()
+  offsets=result.offsets??timing()
   data=result
   error=''
  }catch(e){error='Abruf fehlgeschlagen · '+e.message}

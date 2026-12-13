@@ -115,11 +115,12 @@ test('Feste Fünf-Minuten-Marken und Viertelstunden über Zeitwechsel',()=>{
 })
 import {timing} from './model.mjs'
 test('Konfigurierbare Vor- und Nachlaufzeit mit Halt, Durchfahrt und Puffer',()=>{
- const offsets=timing(new URLSearchParams('vor=120&nach=60'))
+ const offsets=timing({CLOSURE_LEAD_SECONDS:'120',OPENING_DELAY_SECONDS:'60'})
  assert.deepEqual(windows([{arrival:n,time:n+m},{time:n+4*m}],offsets),[[n-2*m,n+5*m]])
  assert.equal(outlook([{time:n+3.5*m}],n,true,offsets),'open')
  assert.equal(outlook([{time:n+3.5*m}],n,true),'near')
- assert.deepEqual(timing(new URLSearchParams('vor=0&nach=0')),timing())
- assert.deepEqual(timing(new URLSearchParams('vor=301&nach=-5')),timing())
- assert.deepEqual(windows([{time:n}],timing(new URLSearchParams('vor=0&nach=300'))),[[n,n+5*m]])
+ assert.throws(()=>timing({CLOSURE_LEAD_SECONDS:'0',OPENING_DELAY_SECONDS:'0'}))
+ assert.throws(()=>timing({CLOSURE_LEAD_SECONDS:'301'}))
+ assert.throws(()=>timing({OPENING_DELAY_SECONDS:'-5'}))
+ assert.deepEqual(windows([{time:n}],timing({CLOSURE_LEAD_SECONDS:'0',OPENING_DELAY_SECONDS:'300'})),[[n,n+5*m]])
 })

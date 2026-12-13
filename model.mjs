@@ -76,14 +76,17 @@ export function stationRows(rows){
  }
  return [...groups.values()]
 }
-// URL and form values are seconds, model timestamps and offsets are milliseconds.
-export function timing(params=new URLSearchParams()){
+// Environment values are seconds. The shared model uses milliseconds.
+export function timing(env={}){
  const seconds=(key,fallback)=>{
-  const raw=params.get(key)
-  return /^\d{1,3}$/.test(raw)&&+raw<=300?+raw:fallback
+  const raw=env[key]??fallback
+  if(!/^\d{1,3}$/.test(raw)||Number(raw)>300)throw Error(key+' muss 0 bis 300 ganze Sekunden betragen')
+  return Number(raw)
  }
- const before=seconds('vor',180),after=seconds('nach',45)
- return before+after?{before:before*1000,after:after*1000}:{before:180000,after:45000}
+ const before=seconds('CLOSURE_LEAD_SECONDS',180)
+ const after=seconds('OPENING_DELAY_SECONDS',45)
+ if(before+after===0)throw Error('Vor- und Nachlauf dürfen nicht beide null sein')
+ return {before:before*1000,after:after*1000}
 }
 export function windows(rows,{before,after}=timing()){
  const result=[]

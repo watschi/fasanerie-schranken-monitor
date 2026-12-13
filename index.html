@@ -2,7 +2,7 @@
 <html lang="de">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fasanerie Schranken Monitor</title>
+<title>Fasanerie Schranken Monitor</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/app.mjs"></script>
 <header><b><i></i> Fasanerie Schranken Monitor</b><span>München</span></header>
@@ -33,24 +33,11 @@
 <details><summary>Schließzeiten ansehen</summary><ul id="windows"></ul></details>
 </section>
 <section>
-<details class="timing">
-<summary>Schrankenzeiten einstellen · <span id="timingLabel"></span></summary>
-<p>Wie viele Sekunden vor der Ankunft und nach der Abfahrt soll die Schranke als geschlossen gelten? Bei Durchfahrten zählt die geschätzte Durchfahrtszeit.</p>
-<form id="timingForm">
-<div class="grid">
-<label>Vorlauf in Sekunden<input type="number" inputmode="numeric" name="vor" id="vor" min="0" max="300" step="1" required></label>
-<label>Nachlauf in Sekunden<input type="number" inputmode="numeric" name="nach" id="nach" min="0" max="300" step="1" required></label>
-</div>
-<button>Übernehmen</button> <button type="button" id="resetTiming">Standardwerte</button>
-<p id="timingInfo" role="status">0 bis 300 Sekunden je Feld. Deine Einstellung bleibt über den Seitenlink erhalten.</p>
-<a id="kioskLink" href="/kiosk">Kiosk mit diesen Zeiten öffnen</a>
-</form>
-</details>
 <details><summary>Erfasste Züge und eigene Durchfahrten</summary>
 <ul id="trains"></ul>
 <form id="manualForm"><label>Durchfahrt <input type="time" id="extra" required></label> <button>Hinzufügen</button></form>
 <p id="info" role="status"></p><button id="clear">Eigene Zeiten löschen</button></details>
-<p>Die Standardwerte von 180 Sekunden Vorlauf und 45 Sekunden Nachlauf beruhen auf Beobachtungen. Durchfahrten werden anhand der Streckenlänge zwischen Halten geschätzt.</p>
+<p>Die Prognose berücksichtigt einen geschätzten Vorlauf vor der Ankunft und einen Nachlauf nach der Abfahrt. Durchfahrten werden anhand der Streckenlänge zwischen Halten geschätzt.</p>
 <p>Grün ist eine Schätzung aus den erfassten Fahrten. Nahe einer Schließzeit bleibt die Prognose unsicher. Bei Störungen oder Datenlücken kann sie entfallen. <a href="https://karte.bahn.de/de/region/DB_SBahn_Muenchen">Störungskarte der S-Bahn München</a></p>
 <p>Erfasst werden Halte vor Ort und ausgewählte Zugläufe über Freising. Güterzüge, Umleitungen und weitere Fahrten können fehlen. Auch aktuelle Abfragen können reine Fahrplandaten enthalten.</p>
 <button id="demo">Beispieldaten testen</button>

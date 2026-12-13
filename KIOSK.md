@@ -61,11 +61,9 @@ Die folgenden Beispieladressen durch die eigene Domain ersetzen. Zeiten gelten t
 
 Gültig sind 0 bis 60 ganze Minuten und Zeitfenster im Format HH:MM-HH:MM, auch über Mitternacht. Bei ungültigen Zeiten bleibt die Anzeige pausiert. Je kürzer die Fenster, desto weniger Abrufe. Innerhalb der Fenster wird der gemeinsame Serverstand alle zwei Minuten geprüft. Bei fünf Stunden sind das ungefähr 150 Aktualisierungszyklen pro Tag, jeder kann mehrere Transitous-Anfragen verursachen. Vor automatisiertem Regelbetrieb die [Nutzungsbedingungen](https://transitous.org/api/) berücksichtigen und mit Transitous abstimmen. Außerhalb der Fenster erfolgen keine automatischen Fahrplanabrufe. Andere Besucher können weiterhin den Server verwenden.
 
-### Schrankenzeiten anpassen
+### Schrankenzeiten
 
-`https://monitor.example.org/kiosk?weg=5&vor=150&nach=60&zeiten=06:30-09:00,16:30-19:00`
-
-Damit beginnt das geschätzte Zeitfenster 150 Sekunden vor der Ankunft und endet 60 Sekunden nach der Abfahrt. Für den dauerhaften Betrieb diese Adresse in der Autostart-Zeile verwenden. Ohne Angaben gelten 180 und 45 Sekunden. Beide Werte sind unabhängig in ganzen Sekunden von 0 bis 300 einstellbar. Sind beide null, gelten die Standardwerte.
+Der Kiosk verwendet dieselben Vor- und Nachlaufzeiten wie die App. Sie werden zentral in der .env auf dem Docker-Host gesetzt, siehe [README](README.md#schrankenzeiten-in-der-env). Fußweg und Betriebszeiten bleiben über die Kiosk-Adresse einstellbar.
 
 ### Auf Wunsch sofort nachsehen
 

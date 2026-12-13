@@ -41,16 +41,16 @@ Für beide Varianten DNS und HTTPS-Zertifikat einrichten, Force SSL einschalten,
 
 Node.js ab 22 und eine konfigurierte .env genügen. `node --env-file=.env server.mjs` startet die [lokale App](http://127.0.0.1:3000). Ohne HOST bindet sie ausschließlich an Loopback.
 
-## Schrankenzeiten einstellen
+## Schrankenzeiten in der .env
 
-Unter der Zeitleiste **Schrankenzeiten einstellen** aufklappen, Vorlauf und Nachlauf in ganzen Sekunden eintragen und **Übernehmen** drücken. Die App übernimmt die Werte in die URL. Den Link als Lesezeichen speichern oder mit **Kiosk mit diesen Zeiten öffnen** weiterverwenden. Der Server erhält keine geänderte Zugabfrage. **Standardwerte** stellt 180 Sekunden vor und 45 Sekunden nach dem Zug wieder her.
+Die Schätzung für alle Besucher und Kioske wird zentral auf dem Server konfiguriert. Ohne Angaben gelten diese Werte in Sekunden.
 
-Beispiel für beide Ansichten mit 2 Minuten 30 Sekunden Vorlauf und 1 Minute Nachlauf
+```dotenv
+CLOSURE_LEAD_SECONDS=180
+OPENING_DELAY_SECONDS=45
+```
 
-- [Normale Ansicht lokal](http://127.0.0.1:3000/?vor=150&nach=60)
-- [Kiosk lokal](http://127.0.0.1:3000/kiosk?weg=5&vor=150&nach=60)
-
-Zulässig sind jeweils 0 bis 300 Sekunden, mindestens ein Wert muss positiv sein. Bei einem Halt beginnt das Zeitfenster vor der Ankunft und endet nach der Abfahrt, bei Durchfahrten gilt dieselbe geschätzte Zeit für beide Grenzen. Überlappungen werden zusammengefasst. Die Schätzung ist keine Messung. Die zusätzlichen Unsicherheitsbereiche für die Ankunftsprognose bleiben bestehen.
+Der Vorlauf beginnt vor der Ankunft, der Nachlauf endet nach der Abfahrt. Bei Durchfahrten gelten beide Abstände zur geschätzten Durchfahrtszeit. Jeweils 0 bis 300 ganze Sekunden sind zulässig, mindestens ein Wert muss positiv sein. Fehlerhafte Werte verhindern den Serverstart. Nach Änderung im Projektordner **docker compose up -d --force-recreate --wait** ausführen, bei zusätzlichen Compose-Dateien die bisherigen -f Optionen beibehalten. Ein bloßer Container-Neustart liest die Datei nicht neu ein. Bereits geladene Ansichten übernehmen die Werte beim nächsten Datenabruf. Alte URL-Parameter für Vor- und Nachlauf werden ignoriert.
 
 ## Datenabrufe
 

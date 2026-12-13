@@ -9,7 +9,7 @@ export function settings(search){
  const hours=p.get('zeiten')??defaults
  const slots=hours.split(',').map(span=>span.split('-'))
  const valid=slots.every(pair=>pair.length===2&&pair[0]!==pair[1]&&pair.every(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t)))
- return {offsets:timing(p),walk:/^\d{1,2}$/.test(walk)&&+walk<=60?+walk:5,slots:valid?slots:null}
+ return {walk:/^\d{1,2}$/.test(walk)&&+walk<=60?+walk:5,slots:valid?slots:null}
 }
 export function active(slots,n){
  const time=fmt(n)
@@ -18,7 +18,7 @@ export function active(slots,n){
 
 function start(){
  const $=id=>document.getElementById(id)
- const {walk,slots,offsets}=settings(location.search)
+ const {walk,slots}=settings(location.search)
  let data,error=false,offset=0,busy=false,retry=0,peekUntil=0,failedUntil=0
  function node(tag,text){
   const element=document.createElement(tag)
@@ -29,6 +29,7 @@ function start(){
   const fresh=on&&data&&n>=data.loaded&&n-data.loaded<3*m
   const rows=fresh?data.rows:[]
   const target=n+walk*m
+  const offsets=data?.offsets??timing()
   const ranges=windows(rows,offsets).filter(([a,b])=>b>n&&a<n+120*m)
   const hit=ranges.find(([a,b])=>a<=target&&target<b)
   const range=hit||ranges.find(([a])=>a>target)

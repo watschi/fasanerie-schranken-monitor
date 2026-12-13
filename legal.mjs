@@ -22,5 +22,5 @@ export function legal(env){
    <a href="/impressum">Impressum</a>`]
  }
  return Object.fromEntries(Object.entries(pages).map(([path,[title,body]])=>[path,
-  `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Fasanerie Schranken Monitor</title><link rel="stylesheet" href="/style.css"><main><p><a href="/">← Fasanerie Schranken Monitor</a> · <a href="/lizenzen">Lizenzen</a></p><h1>${title}</h1><section>${body}</section></main></html>`]))
+  `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Fasanerie Schranken Monitor</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><main><p><a href="/">← Fasanerie Schranken Monitor</a> · <a href="/lizenzen">Lizenzen</a></p><h1>${title}</h1><section>${body}</section></main></html>`]))
 }

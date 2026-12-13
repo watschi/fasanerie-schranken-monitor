@@ -13,3 +13,11 @@ for(const [,link] of licenses.matchAll(/href="(\/lizenzen\/[^"]+)"/g)){
  assert.match(r.headers.get('content-type'),/^text\/plain/)
  assert.ok((await r.text()).length>200)
 }
+const icon=await fetch(base+'/favicon.svg')
+assert.equal(icon.status,200)
+assert.match(icon.headers.get('content-type'),/^image\/svg\+xml/)
+for(const path of ['/','/kiosk','/lizenzen','/impressum','/datenschutz']){
+ const page=await (await fetch(base+path+'?vor=1&nach=2')).text()
+ assert.match(page,/rel="icon" type="image\/svg\+xml" href="\/favicon.svg"/)
+ assert.doesNotMatch(page,/timingForm|Schrankenzeiten einstellen/)
+}
