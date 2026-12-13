@@ -35,7 +35,7 @@ article span{display:block;color:#546a79;font-size:12px}
 #ticks span{width:1px;height:5px;background:#8399a8}
 #ticks .quarter,#ticks .half{height:12px;background:#27465b}
 #ticks .half{width:2px}
-#ticks b{top:14px;font-weight:550}
+#ticks b{top:14px;font-weight:550;white-space:nowrap;overflow-wrap:normal;width:max-content}
 #ticks .half+b{font-weight:750}
 @media(max-width:550px){
  #ticks{height:51px;font-size:11px}

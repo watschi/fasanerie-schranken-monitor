@@ -106,6 +106,22 @@ const assert=require('node:assert/strict')
  await p.click('#reload')
  await p.waitForFunction(()=>!document.querySelector('#reload').disabled)
  assert.doesNotMatch(await p.innerText('#source'),/Automatik pausiert/)
+ await p.unroute('**/data')
+ const fixed=Date.parse('2026-12-13T09:15:01Z')
+ await p.route('**/data',r=>r.fulfill({json:{loaded:fixed,now:fixed,rows:[],warnings:[],checked:0}}))
+ await p.click('#reload')
+ await p.waitForFunction(()=>!document.querySelector('#reload').disabled)
+ for(const width of [280,320,375,390,430,550,551,680,1100]){
+  await p.setViewportSize({width,height:820})
+  assert.equal(await p.locator('#ticks b').last().innerText(),'12:15')
+  assert(await p.evaluate(()=>{
+   const axis=document.querySelector('#ticks').getBoundingClientRect()
+   return [...document.querySelectorAll('#ticks b')].every(label=>{
+    const rect=label.getBoundingClientRect()
+    return rect.height<=parseFloat(getComputedStyle(label).lineHeight)&&rect.left>=axis.left&&rect.right<=axis.right
+   })
+  }), 'Einzeilige Uhrzeiten innerhalb der Achse bei '+width+'px')
+ }
  await p.click('a[href="/impressum"]')
  assert.equal(await p.innerText('h1'),'Impressum')
  await p.click('a[href="/datenschutz"]')
