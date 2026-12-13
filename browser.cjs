@@ -58,6 +58,7 @@ const assert=require('node:assert/strict')
  await p.unroute('**/data')
  let calls=0
  await p.route('**/data',r=>{
+  assert.equal(r.request().headers()['x-manual-refresh'],calls===0?'1':undefined)
   calls++
   const loaded=Date.now()
   return r.fulfill({json:{loaded,now:loaded,rows:[{time:loaded+122*60000,name:'Rand'}],warnings:[],checked:1}})

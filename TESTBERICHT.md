@@ -35,3 +35,7 @@ Grün setzt aktuelle Abfragen ohne Warnungen, mindestens einen geprüften Zuglau
 ## Docker und Betrieb
 
 Lokal 15 Node-Tests bestanden, davon zwei mit unveröffentlichten API-Mitschnitten. Bei einem frischen Checkout werden diese beiden Tests übersprungen. Chrome prüfte die Pause nach Inaktivität, Wiederaufnahme und beide Informationsseiten. Der lokale HTTP-Test prüfte auch den Gesundheitscheck und die Navigation von fremden Websites. Ein gesonderter GitHub-Workflow testet den Container mit einer Testadresse ohne externe Fahrplanabfragen. Der konkrete Proxy, seine Logrotation und die Domain des Betreibers werden dabei nicht geprüft.
+
+## Manuelles Aktualisieren
+
+16 lokale Node-Tests bestanden. 50 simulierte gleichzeitige Klicks lösten einen gemeinsamen Abruf aus. Chrome prüfte die Unterscheidung zwischen Button und Automatik. Im Live-Test nach rund 30 Sekunden blieb der normale Abruf im Cache. Zwei parallele manuelle Anfragen erhielten denselben neuen Stand mit zwölf geprüften Zugläufen ohne Warnung.

@@ -38,7 +38,7 @@ export async function passages(x,now){
  const fingerprint=JSON.stringify([x.place.arrival,x.place.departure,x.place.cancelled,x.cancelled,x.realTime,x.headsign,x.place.alerts])
  const old=projected.get(key)
  if(old&&old.fingerprint===fingerprint&&now-old.at<10*m&&
-    old.items.every(t=>t.time>now+15*m))return old
+    (now-old.at<2*m||old.items.every(t=>t.time>now+15*m)))return old
  const trip=await get('v6/trip',{tripId:key,withScheduledSkippedStops:true,detailedLegs:true})
  if(!trip.legs?.length)throw Error('Zuglauf fehlt')
  const result={at:now,fingerprint,items:[],messages:[]}
@@ -98,4 +98,15 @@ export async function collect(){
  if(failed)warnings.push(failed+' Zuglaufabfragen fehlgeschlagen')
  console.log('Transitous-Abrufe im Durchlauf:',calls-before,'seit Start:',calls)
  return {loaded,oldest,rows,checked,warnings,alerts:alerts.map(({effect,severityLevel,impactPeriod,headerText})=>({effect,severityLevel,impactPeriod,headerText:headerText?.slice(0,160)}))}
+}
+
+// Manual and automatic requests share the same in-flight request and result.
+export function sharedSnapshot(load=collect,clock=Date.now){
+ let cache,pending
+ return function snapshot(manual=false){
+  if(pending)return pending
+  if(cache&&clock()-cache.loaded<(manual?30000:120000))return Promise.resolve(cache)
+  pending=load().then(data=>cache=data).finally(()=>pending=null)
+  return pending
+ }
 }

@@ -32,6 +32,8 @@ test('Projektion wiederverwenden, bei Änderung, Alter und Nähe neu laden',{ski
  await passages(x,n+14*m)
  assert.equal(mock.mock.callCount(),3)
  await passages(x,n+36*m)
+ await passages(x,n+36*m+30000)
+ assert.equal(mock.mock.callCount(),4)
  await passages(x,n+38*m)
  assert.equal(mock.mock.callCount(),5)
 })

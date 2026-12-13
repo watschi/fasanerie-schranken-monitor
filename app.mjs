@@ -121,7 +121,7 @@ function render(){
  $('windows').replaceChildren(...ranges.map(([a,b])=>el('li',fmt(a)+' – '+fmt(Math.ceil(b/m)*m))))
  $('trains').replaceChildren(...rows.filter(t=>t.time+45000>n&&(t.arrival??t.time)<n+123*m).map(t=>el('li',fmt(t.time)+' · '+t.name)))
 }
-async function refresh(){
+async function refresh(manualRequest=false){
  if(busy)return
  if(demo){pinned=null;demo=false;data=null;$('info').textContent=''}
  busy=true
@@ -130,7 +130,7 @@ async function refresh(){
  const timer=setTimeout(()=>ctrl.abort(),65000)
  render()
  try{
-  const r=await fetch('/data',{signal:ctrl.signal})
+  const r=await fetch('/data',{signal:ctrl.signal,headers:manualRequest?{'X-Manual-Refresh':'1'}:{}})
   if(!r.ok)throw Error('HTTP '+r.status)
   const result=await r.json()
   if(request!==ctrl)return
@@ -171,7 +171,7 @@ document.querySelector('form').onsubmit=e=>{
  $('info').textContent=demo?'Zuerst Live-Daten aktualisieren.':'Bitte eine Zeit innerhalb der nächsten 120 Minuten wählen.'
 }
 $('clear').onclick=()=>{manual=[];$('info').textContent='';render()}
-$('reload').onclick=refresh
+$('reload').onclick=()=>refresh(true)
 $('walk').oninput=render
 function tick(){
  if(document.hidden)return

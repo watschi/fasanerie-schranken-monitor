@@ -43,9 +43,9 @@ Node.js ab 22 und eine konfigurierte .env genügen. `node --env-file=.env server
 
 ## Datenabrufe
 
-Eine sichtbare Seite aktualisiert nach zwei Minuten. Nach drei Minuten ohne Interaktion pausiert die Automatik. Veraltete Fahrplandaten verschwinden nach drei Minuten ab Abruf. Bei Rückkehr oder Eingabe wird bei Bedarf aktualisiert. Der Prozess bündelt parallele Anfragen und nutzt den Snapshot zwei Minuten lang. Ein Healthcheck löst keine externen Abrufe aus.
+Eine sichtbare Seite aktualisiert nach zwei Minuten. Nach drei Minuten ohne Interaktion pausiert die Automatik. Veraltete Fahrplandaten verschwinden nach drei Minuten ab Abruf. Bei Rückkehr oder Eingabe wird bei Bedarf aktualisiert. Der Prozess bündelt parallele Anfragen. „Aktualisieren“ fragt die Bahnhofsdaten in Fasanerie und Freising frühestens 30 Sekunden nach dem letzten gemeinsamen Abruf neu ab. Die Automatik verwendet weiterhin zwei Minuten. Alle Besucher teilen sich den jeweils neuesten Stand. Ein Healthcheck löst keine externen Abrufe aus.
 
-Der Server speichert die berechneten Durchfahrten statt kompletter Zuggeometrien. Bei unveränderten Freising-Daten werden Ergebnisse für weiter als 15 Minuten entfernte Züge bis zu zehn Minuten wiederverwendet. Im Nahbereich, bei Zeitänderungen, Ausfallhinweisen oder verändertem Ziel wird neu geprüft. Bis zum nächsten Abgleich können Umleitungen unbemerkt bleiben. Der Server zählt API-Aufrufe ohne Besucherkennungen und respektiert HTTP 429 mit mindestens fünf Minuten Pause und Retry-After.
+Der Server speichert die berechneten Durchfahrten statt kompletter Zuggeometrien. Bei unveränderten Freising-Daten werden Ergebnisse für weiter als 15 Minuten entfernte Züge bis zu zehn Minuten wiederverwendet. Im Nahbereich werden unveränderte Zugläufe nach zwei Minuten erneut geprüft. Bei geänderten Zeiten in Freising, Ausfallhinweisen oder verändertem Ziel erfolgt die Prüfung schon beim nächsten Bahnhofsdatenabruf. Bis zum nächsten Abgleich können Umleitungen unbemerkt bleiben. Der Server zählt API-Aufrufe ohne Besucherkennungen und respektiert HTTP 429 mit mindestens fünf Minuten Pause und Retry-After.
 
 ## Autor und Lizenzen
 

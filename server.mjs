@@ -1,17 +1,12 @@
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
-import {collect} from './api.mjs'
+import {sharedSnapshot} from './api.mjs'
 import {legal} from './legal.mjs'
 const pages=legal(process.env)
 const host=process.env.HOST||'127.0.0.1'
 if(!process.env.CONTACT?.trim())throw Error('CONTACT fehlt')
-let cache,pending
+const snapshot=sharedSnapshot()
 let quota=120,reset=0
-async function snapshot(){
- if(cache&&Date.now()-cache.loaded<120000)return cache
- if(!pending)pending=collect().then(data=>cache=data).finally(()=>pending=null)
- return pending
-}
 const files={'/':'index.html','/app.mjs':'app.mjs','/model.mjs':'model.mjs','/style.css':'style.css'}
 const port=Number(process.env.PORT||3000)
 createServer(async(req,res)=>{
@@ -29,7 +24,7 @@ createServer(async(req,res)=>{
    if(req.method!=='GET'||req.headers['sec-fetch-site']==='cross-site')return res.writeHead(403).end()
    if(Date.now()>=reset){quota=120;reset=Date.now()+60000}
    if(--quota<0)return res.writeHead(429,{'Retry-After':'60'}).end()
-   const data=await snapshot()
+   const data=await snapshot(req.headers['x-manual-refresh']==='1')
    return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({...data,now:Date.now()}))
   }
   if(!Object.hasOwn(files,path))return res.writeHead(404).end()
