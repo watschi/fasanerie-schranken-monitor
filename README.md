@@ -41,6 +41,17 @@ Für beide Varianten DNS und HTTPS-Zertifikat einrichten, Force SSL einschalten,
 
 Node.js ab 22 und eine konfigurierte .env genügen. `node --env-file=.env server.mjs` startet die [lokale App](http://127.0.0.1:3000). Ohne HOST bindet sie ausschließlich an Loopback.
 
+## Schrankenzeiten einstellen
+
+Unter der Zeitleiste **Schrankenzeiten einstellen** aufklappen, Vorlauf und Nachlauf in ganzen Sekunden eintragen und **Übernehmen** drücken. Die App übernimmt die Werte in die URL. Den Link als Lesezeichen speichern oder mit **Kiosk mit diesen Zeiten öffnen** weiterverwenden. Der Server erhält keine geänderte Zugabfrage. **Standardwerte** stellt 180 Sekunden vor und 45 Sekunden nach dem Zug wieder her.
+
+Beispiel für beide Ansichten mit 2 Minuten 30 Sekunden Vorlauf und 1 Minute Nachlauf
+
+- [Normale Ansicht lokal](http://127.0.0.1:3000/?vor=150&nach=60)
+- [Kiosk lokal](http://127.0.0.1:3000/kiosk?weg=5&vor=150&nach=60)
+
+Zulässig sind jeweils 0 bis 300 Sekunden, mindestens ein Wert muss positiv sein. Bei einem Halt beginnt das Zeitfenster vor der Ankunft und endet nach der Abfahrt, bei Durchfahrten gilt dieselbe geschätzte Zeit für beide Grenzen. Überlappungen werden zusammengefasst. Die Schätzung ist keine Messung. Die zusätzlichen Unsicherheitsbereiche für die Ankunftsprognose bleiben bestehen.
+
 ## Datenabrufe
 
 Eine sichtbare Seite aktualisiert nach zwei Minuten. Nach drei Minuten ohne Interaktion pausiert die Automatik. Veraltete Fahrplandaten verschwinden nach drei Minuten ab Abruf. Bei Rückkehr oder Eingabe wird bei Bedarf aktualisiert. Der Prozess bündelt parallele Anfragen. „Aktualisieren“ fragt die Bahnhofsdaten in Fasanerie und Freising frühestens 30 Sekunden nach dem letzten gemeinsamen Abruf neu ab. Die Automatik verwendet weiterhin zwei Minuten. Alle Besucher teilen sich den jeweils neuesten Stand. Ein Healthcheck löst keine externen Abrufe aus.
@@ -48,6 +59,8 @@ Eine sichtbare Seite aktualisiert nach zwei Minuten. Nach drei Minuten ohne Inte
 Der Server speichert die berechneten Durchfahrten statt kompletter Zuggeometrien. Bei unveränderten Freising-Daten werden Ergebnisse für weiter als 15 Minuten entfernte Züge bis zu zehn Minuten wiederverwendet. Im Nahbereich werden unveränderte Zugläufe nach zwei Minuten erneut geprüft. Bei geänderten Zeiten in Freising, Ausfallhinweisen oder verändertem Ziel erfolgt die Prüfung schon beim nächsten Bahnhofsdatenabruf. Bis zum nächsten Abgleich können Umleitungen unbemerkt bleiben. Der Server zählt API-Aufrufe ohne Besucherkennungen und respektiert HTTP 429 mit mindestens fünf Minuten Pause und Retry-After.
 
 ## Autor und Lizenzen
+
+Die Website bietet unter /lizenzen eine Übersicht der Softwarekomponenten mit versionsbezogenem Node.js-Lizenzlink, der MIT-Lizenz und lokalen Kopien von LICENSE, NOTICE und ThirdPartyNotices.txt aus playwright-core 1.58.2. Bei einem Wechsel des Testpakets alle drei Dokumente und die Versionsangabe aktualisieren. Die Lizenzseite enthält außerdem die Datenquellen einschließlich der [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) für entsprechende DELFI-Echtzeitfeeds.
 
 Autor der Umsetzung: Codex. Projekt und Rechte am Ausgangsprototyp: Fabian Wendlandt. Der Quellcode steht unter der [MIT-Lizenz](LICENSE). Externe Daten und Dienste unterliegen ihren eigenen Bedingungen.
 
@@ -63,8 +76,12 @@ node --test *.test.mjs
 node --env-file=.env live.mjs
 ```
 
-Der zweite Befehl erzeugt einen separaten Live-Abruf. Der Mitschnitttest wird ohne lokale validation-Dateien übersprungen. Für den optionalen Browsertest Chrome und playwright-core bereitstellen (z. B. npm install --no-save playwright-core), bei laufendem Server auf Port 3000 tagsüber node browser.cjs ausführen. Er erwartet zwei tatsächliche S1-Abfahrten je Richtung. Siehe [Testbericht](TESTBERICHT.md).
+Der zweite Befehl erzeugt einen separaten Live-Abruf. Der Mitschnitttest wird ohne lokale validation-Dateien übersprungen. Für den optionalen Browsertest Chrome und playwright-core bereitstellen (z. B. npm install --no-save playwright-core@1.58.2), bei laufendem Server auf Port 3000 tagsüber node browser.cjs ausführen. Er erwartet zwei tatsächliche S1-Abfahrten je Richtung. Siehe [Testbericht](TESTBERICHT.md).
 
 ## Prognosefarben
 
 Grün bedeutet „Vermutlich offen“ anhand der erfassten Züge. Gelb markiert die zeitliche Unsicherheit an den Rändern, Rot eine geschätzte Schließung und Dunkelblau eine fehlende Prognose. Auch Grün ist keine Freigabe. Die Schranke wird nicht gemessen.
+
+## Haustürmonitor
+
+Die zusätzliche Ansicht unter /kiosk ist für den Betrieb ohne Bedienelemente vorgesehen. [Einkauf, Montage, Zeitfenster und Autostart](KIOSK.md).

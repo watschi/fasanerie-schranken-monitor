@@ -62,7 +62,7 @@ export async function collect(){
  if(!process.env.CONTACT)throw Error('CONTACT fehlt')
  try{
   const id=await station('München Fasanerie',48.197,11.524,'SUBURBAN')
-  const data=await board(id,loaded-5*m,135,'SUBURBAN,REGIONAL_RAIL,LONG_DISTANCE,HIGHSPEED_RAIL,NIGHT_RAIL')
+  const data=await board(id,loaded-7*m,137,'SUBURBAN,REGIONAL_RAIL,LONG_DISTANCE,HIGHSPEED_RAIL,NIGHT_RAIL')
   for(const x of data)alerts.push(...(x.place?.alerts||[]))
   rows.push(...stationRows(data))
   if(!rows.length)warnings.push('Keine verwertbaren Halte')
@@ -72,14 +72,14 @@ export async function collect(){
  let checked=0,failed=0
  try{
   const id=await station('Freising',48.395,11.745,'REGIONAL_RAIL')
-  const data=await board(id,loaded-45*m,220,'REGIONAL_RAIL,LONG_DISTANCE,HIGHSPEED_RAIL,NIGHT_RAIL',true)
+  const data=await board(id,loaded-47*m,222,'REGIONAL_RAIL,LONG_DISTANCE,HIGHSPEED_RAIL,NIGHT_RAIL',true)
   const trips=new Map(data.filter(x=>{
    if(x.tripCancelled||!x.tripId)return false
    const southStart=(x.tripFrom?.lat??0)<48.20
    const southEnd=(x.tripTo?.lat??0)<48.20
    const arrival=Date.parse(x.place.arrival)
    const departure=Date.parse(x.place.departure)
-   return (southStart&&(!Number.isFinite(arrival)||arrival>=loaded-5*m))||
+   return (southStart&&(!Number.isFinite(arrival)||arrival>=loaded-7*m))||
           (southEnd&&(!Number.isFinite(departure)||departure<=loaded+130*m))
   }).map(x=>[x.tripId,x]))
   for(const x of trips.values()){
@@ -89,7 +89,7 @@ export async function collect(){
     oldest=Math.min(oldest,result.at)
     alerts.push(...result.messages)
     for(const t of result.items){
-     if(t.time>loaded-5*m&&t.time<loaded+130*m&&!rows.some(r=>r.name===t.name&&Math.abs(r.time-t.time)<m))rows.push(t)
+     if(t.time>loaded-7*m&&t.time<loaded+130*m&&!rows.some(r=>r.name===t.name&&Math.abs(r.time-t.time)<m))rows.push(t)
     }
     checked++
    }catch(e){failed++;if(failed>=3){warnings.push('Zuglaufprüfung abgebrochen');break}}

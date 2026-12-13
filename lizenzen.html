@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Softwarelizenzen und Datenquellen · Fasanerie Schranken Monitor</title>
+<link rel="stylesheet" href="/style.css">
+<main class="licenses">
+<nav><a href="/">Zum Monitor</a> · <a href="/kiosk">Kiosk-Ansicht</a></nav>
+<h1>Softwarelizenzen und Datenquellen</h1>
+<p>Die MIT-Lizenz der App gilt für den Programmcode. Die Fahrplandaten und Geodaten haben eigene Lizenzbedingungen.</p>
+<section>
+<h2>App und Server</h2>
+<p>Fasanerie Schranken Monitor · © 2026 Fabian Wendlandt. Umsetzung mit Codex. <a href="/LICENSE">MIT-Lizenz im Volltext</a> · <a href="https://github.com/watschi/fasanerie-schranken-monitor">Quellcode</a></p>
+<p>Die App lädt keine externen JavaScript-Bibliotheken, Schriften oder Symbolpakete. Der Server verwendet integrierte Node.js-Module ohne zusätzliche npm-Pakete.</p>
+<ul>
+<li><a href="https://github.com/nodejs/node/blob/{{NODE_VERSION}}/LICENSE">Node.js {{NODE_VERSION}} · MIT und Lizenztexte der enthaltenen Komponenten</a> (laufender Server).</li>
+<li><a href="https://github.com/nodejs/docker-node/blob/main/LICENSE">Offizielles Node-Docker-Projekt · MIT</a>, © 2015 Joyent, Inc. und Node.js contributors. Die Pakete des Alpine-Basisimages haben <a href="https://pkgs.alpinelinux.org/packages">eigene Paketlizenzen</a>.</li>
+<li><a href="https://github.com/motis-project/motis/blob/master/LICENSE">MOTIS · MIT</a>, © 2024 MOTIS Project. Transitous betreibt die externe Auskunft. Der Monitor ruft deren API auf.</li>
+</ul>
+</section>
+<section>
+<h2>Optionale Werkzeuge</h2>
+<p>Für die Browsertests kommen <a href="https://github.com/microsoft/playwright/blob/v1.58.2/LICENSE">Playwright Core 1.58.2 · Apache 2.0</a> und <a href="https://www.google.com/chrome/terms/">Google Chrome</a> zum Einsatz. Auf dem Raspberry Pi startet das optionale Kiosk-Skript den separat installierten <a href="https://chromium.googlesource.com/chromium/src/+/main/LICENSE">Chromium-Browser</a>. Die Lizenzen seiner weiteren Komponenten sind im Browser unter <code>chrome://credits</code> abrufbar. Diese Werkzeuge werden nicht mit der Website ausgeliefert.</p>
+<p><b>Playwright Core · © Microsoft Corporation</b><br>Unveränderte Dokumente aus dem verwendeten Testpaket, einschließlich der Hinweise zu Puppeteer und weiteren Bestandteilen.</p>
+<ul>
+<li><a href="/lizenzen/playwright-LICENSE.txt">Apache License 2.0 im Volltext</a></li>
+<li><a href="/lizenzen/playwright-NOTICE.txt">Urheberhinweise (NOTICE)</a></li>
+<li><a href="/lizenzen/playwright-ThirdPartyNotices.txt">Drittanbieter-Lizenzen von Playwright Core</a></li>
+</ul>
+</section>
+<section id="daten">
+<h2>Fahrpläne und Echtzeit</h2>
+<p><a href="https://transitous.org/sources/">Transitous · alle Quellen und Lizenzen</a> liefert die Haltestellen, Abfahrten, Zugläufe und Meldungen. Für den Abruf gelten die <a href="https://transitous.org/api/">Nutzungsbedingungen von Transitous</a>. Die <a href="https://github.com/public-transport/transitous/blob/main/feeds/de.json">deutsche Feed-Konfiguration</a> dokumentiert die Zuordnung zu den einzelnen Quellen.</p>
+<p><b>Sollfahrplan und Haltestellen.</b> DELFI e. V. stellt die <a href="https://www.opendata-oepnv.de/ht/de/organisation/delfi/startseite?tx_vrrkit_view%5Baction%5D=details&amp;tx_vrrkit_view%5Bcontroller%5D=View&amp;tx_vrrkit_view%5Bdataset_name%5D=deutschlandweite-sollfahrplandaten-gtfs">deutschlandweiten GTFS-Sollfahrplandaten</a> bereit. Transitous führt sie unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a> (<a href="https://creativecommons.org/licenses/by/4.0/legalcode.de">Lizenztext</a>).</p>
+<p><b>Prognosen und Störungsmeldungen.</b> Die deutschen DELFI-Feeds für <a href="https://mobilithek.info/offers/858688352316981248">GTFS-RT</a>, <a href="https://mobilithek.info/offers/832259263033151488">SIRI-ET</a> und <a href="https://mobilithek.info/offers/747118037921857536">Verkehrsmeldungen</a> werden über Transitous bzw. MOTIS eingebunden. Für die dort unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a> bereitgestellten Daten und darauf beruhende lizenzpflichtige Bearbeitungen gilt die Weitergabe unter gleichen Bedingungen (<a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode.de">Lizenztext</a>).</p>
+<p><b>Bearbeitung.</b> Transitous bereitet die Daten auf. Wir filtern die Fahrten, gruppieren Zugteile, berechnen Verspätungen und schätzen aus den Fahrzeiten und Streckenverläufen die Durchfahrten und Schließzeiten. Die Prognosen am Bahnübergang sind eigene Schätzungen. Die API weist die genaue Herkunft einzelner Echtzeitwerte nicht immer aus.</p>
+<p>Die <a href="https://germany.motis-project.org/LICENSE.txt">Quellennachweise des deutschen MOTIS-Echtzeitfeeds</a> nennen zusätzlich das Zentrale Haltestellenverzeichnis von DELFI (CC BY), Haltestellendaten von Admin VRR (CC BY), Stationsdaten von DB InfraGO (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>) und OpenStreetMap. Nicht jede Fahrt verwendet jede dieser Quellen.</p>
+<a href="https://transitous.org/donate/">Für Transitous spenden</a>
+</section>
+<section>
+<h2>Geodaten</h2>
+<p><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a>. Transitous verwendet OpenStreetMap unter anderem für die Ortssuche und Informationen zu Halten und Linien. Die Datenbank steht unter der <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License 1.0</a>.</p>
+</section>
+<footer><a href="/">Monitor</a> · <a href="/kiosk">Kiosk</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></footer>
+</main></html>

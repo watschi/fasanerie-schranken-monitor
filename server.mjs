@@ -7,7 +7,10 @@ const host=process.env.HOST||'127.0.0.1'
 if(!process.env.CONTACT?.trim())throw Error('CONTACT fehlt')
 const snapshot=sharedSnapshot()
 let quota=120,reset=0
-const files={'/':'index.html','/app.mjs':'app.mjs','/model.mjs':'model.mjs','/style.css':'style.css'}
+const files={'/lizenzen':'lizenzen.html','/LICENSE':'LICENSE','/kiosk':'kiosk.html','/kiosk.mjs':'kiosk.mjs','/kiosk.css':'kiosk.css','/':'index.html','/app.mjs':'app.mjs','/model.mjs':'model.mjs','/style.css':'style.css'}
+for(const name of ['playwright-LICENSE.txt','playwright-NOTICE.txt','playwright-ThirdPartyNotices.txt']){
+ files['/lizenzen/'+name]=name
+}
 const port=Number(process.env.PORT||3000)
 createServer(async(req,res)=>{
  res.setHeader('Referrer-Policy','no-referrer')
@@ -24,12 +27,13 @@ createServer(async(req,res)=>{
    if(req.method!=='GET'||req.headers['sec-fetch-site']==='cross-site')return res.writeHead(403).end()
    if(Date.now()>=reset){quota=120;reset=Date.now()+60000}
    if(--quota<0)return res.writeHead(429,{'Retry-After':'60'}).end()
+   res.setHeader('Link','</lizenzen#daten>; rel="describedby"')
    const data=await snapshot(req.headers['x-manual-refresh']==='1')
    return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({...data,now:Date.now()}))
   }
   if(!Object.hasOwn(files,path))return res.writeHead(404).end()
   const body=await readFile(new URL(files[path],import.meta.url))
-  const type=path==='/'?'text/html':path.endsWith('.css')?'text/css':'text/javascript'
-  res.writeHead(200,{'Content-Type':type+'; charset=utf-8'}).end(body)
+  const type=path==='/LICENSE'||path.endsWith('.txt')?'text/plain':files[path].endsWith('.html')?'text/html':path.endsWith('.css')?'text/css':'text/javascript'
+  res.writeHead(200,{'Content-Type':type+'; charset=utf-8'}).end(path==='/lizenzen'?body.toString().replaceAll('{{NODE_VERSION}}',process.version):body)
  }catch(e){res.writeHead(503).end('Abruf fehlgeschlagen')}
 }).listen(port,host,()=>console.log('http://'+host+':'+port))

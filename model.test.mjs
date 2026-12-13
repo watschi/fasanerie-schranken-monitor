@@ -113,3 +113,13 @@ test('Feste Fünf-Minuten-Marken und Viertelstunden über Zeitwechsel',()=>{
  assert.ok(ticks.every(t=>t.time%(5*m)===0&&t.percent<=100))
  assert.equal(axis(n+2*m).at(-1).percent,100)
 })
+import {timing} from './model.mjs'
+test('Konfigurierbare Vor- und Nachlaufzeit mit Halt, Durchfahrt und Puffer',()=>{
+ const offsets=timing(new URLSearchParams('vor=120&nach=60'))
+ assert.deepEqual(windows([{arrival:n,time:n+m},{time:n+4*m}],offsets),[[n-2*m,n+5*m]])
+ assert.equal(outlook([{time:n+3.5*m}],n,true,offsets),'open')
+ assert.equal(outlook([{time:n+3.5*m}],n,true),'near')
+ assert.deepEqual(timing(new URLSearchParams('vor=0&nach=0')),timing())
+ assert.deepEqual(timing(new URLSearchParams('vor=301&nach=-5')),timing())
+ assert.deepEqual(windows([{time:n}],timing(new URLSearchParams('vor=0&nach=300'))),[[n,n+5*m]])
+})

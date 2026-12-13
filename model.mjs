@@ -76,9 +76,18 @@ export function stationRows(rows){
  }
  return [...groups.values()]
 }
-export function windows(rows){
+// URL and form values are seconds, model timestamps and offsets are milliseconds.
+export function timing(params=new URLSearchParams()){
+ const seconds=(key,fallback)=>{
+  const raw=params.get(key)
+  return /^\d{1,3}$/.test(raw)&&+raw<=300?+raw:fallback
+ }
+ const before=seconds('vor',180),after=seconds('nach',45)
+ return before+after?{before:before*1000,after:after*1000}:{before:180000,after:45000}
+}
+export function windows(rows,{before,after}=timing()){
  const result=[]
- for(const r of rows.map(t=>[(t.arrival??t.time)-3*m,t.time+45000]).sort((a,b)=>a[0]-b[0])){
+ for(const r of rows.map(t=>[(t.arrival??t.time)-before,t.time+after]).sort((a,b)=>a[0]-b[0])){
   const last=result.at(-1)
   if(last&&r[0]<=last[1])last[1]=Math.max(last[1],r[1])
   else result.push(r)
@@ -99,12 +108,12 @@ export function disruptions(alerts=[],target){
     !(Date.parse(r.start)>target||Date.parse(r.end)<=target))
  })
 }
-export function outlook(rows,target,ready){
+export function outlook(rows,target,ready,{before,after}=timing()){
  // Keep the uncertain margins out of the estimated closure times.
  if(!ready)return 'unknown'
  const near=rows.some(t=>{
   const margin=t.fraction!=null?2*m:m
-  return target>=(t.arrival??t.time)-3*m-margin&&target<t.time+45000+margin
+  return target>=(t.arrival??t.time)-before-margin&&target<t.time+after+margin
  })
  if(near)return 'near'
  return 'open'

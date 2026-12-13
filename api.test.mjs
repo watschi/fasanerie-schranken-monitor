@@ -6,7 +6,7 @@ test('Teilausfall, Zeitfenster und 429-Pause',async t=>{
  const mock=t.mock.method(globalThis,'fetch',async url=>{
   const p=new URL(url).searchParams
   if(p.has('text'))return Response.json([{name:'Fasanerie',lat:48.197,lon:11.524,id:'station',modes:['SUBURBAN']}])
-  assert.equal(p.get('window'),'8100')
+  assert.equal(p.get('window'),'8220')
   return Response.json({stopTimes:[{routeShortName:'S1',tripId:'x',place:{lat:48.197,lon:11.524,departure:new Date().toISOString()}}]})
  })
  const data=await collect()

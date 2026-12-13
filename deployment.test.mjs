@@ -37,3 +37,14 @@ test('Projektion wiederverwenden, bei Änderung, Alter und Nähe neu laden',{ski
  await passages(x,n+38*m)
  assert.equal(mock.mock.callCount(),5)
 })
+test('Softwarelizenzen und vollständige Testpaket-Hinweise sind verlinkt',()=>{
+ const read=name=>readFileSync(name,'utf8')
+ for(const file of ['index.html','kiosk.html'])assert.match(read(file),/href="\/lizenzen"/)
+ const page=read('lizenzen.html')
+ for(const file of ['playwright-LICENSE.txt','playwright-NOTICE.txt','playwright-ThirdPartyNotices.txt']){
+  assert.ok(page.includes('/lizenzen/'+file))
+  assert.ok(read(file).length>200)
+ }
+ assert.match(page,/nodejs\/node\/blob\/\{\{NODE_VERSION\}\}\/LICENSE/)
+ assert.match(page,/href="\/LICENSE"/)
+})

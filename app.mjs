@@ -1,4 +1,4 @@
-import {m,next,windows,timeline,axis,covered,outlook,disruptions} from './model.mjs'
+import {timing,m,next,windows,timeline,axis,covered,outlook,disruptions} from './model.mjs'
 const $=id=>document.getElementById(id)
 const clock=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})
 const fmt=t=>clock.format(t)
@@ -7,6 +7,35 @@ function el(tag,text){
  e.textContent=text
  return e
 }
+let offsets=timing(new URLSearchParams(location.search))
+function updateTiming(){
+ $('vor').value=offsets.before/1000
+ $('nach').value=offsets.after/1000
+ $('timingLabel').textContent=$('vor').value+' s / '+$('nach').value+' s'
+ $('kioskLink').href='/kiosk?vor='+$('vor').value+'&nach='+$('nach').value
+}
+function applyTiming(reset){
+ const url=new URL(location.href)
+ if(reset){
+  url.searchParams.delete('vor')
+  url.searchParams.delete('nach')
+ }else{
+  if($('vor').valueAsNumber+$('nach').valueAsNumber===0){
+   $('timingInfo').textContent='Mindestens ein Wert muss größer als null sein. Bisherige Werte bleiben aktiv.'
+   return
+  }
+  for(const key of ['vor','nach'])url.searchParams.set(key,$(key).valueAsNumber)
+ }
+ history.replaceState(null,'',url)
+ offsets=timing(url.searchParams)
+ pinned=null
+ updateTiming()
+ $('timingInfo').textContent=reset?'Standardwerte wieder aktiv.':'Übernommen. Den Seitenlink als Lesezeichen speichern, um die Einstellung zu behalten.'
+ render()
+}
+$('timingForm').onsubmit=e=>{e.preventDefault();applyTiming(false)}
+$('resetTiming').onclick=()=>applyTiming(true)
+updateTiming()
 let data,manual=[],demo=false,busy=false,error='',offset=0,request
 const now=()=>Date.now()+offset
 const bar=$('bar'),interval=$('interval')
@@ -64,12 +93,12 @@ function render(){
  const n=now(),age=data?n-data.loaded:Infinity,valid=demo||(age>=0&&age<3*m)
  const rows=[...(valid?data.rows:[]),...(demo?[]:manual)].sort((a,b)=>a.time-b.time)
  const target=n+Number($('walk').value)*m
- const ranges=windows(rows).filter(([a,b])=>b>n&&a<n+120*m)
+ const ranges=windows(rows,offsets).filter(([a,b])=>b>n&&a<n+120*m)
  const hit=ranges.find(([a,b])=>target>=a&&target<b)
  const ok=$('walk').validity.valid
  $('eta').textContent=ok?'Ankunft um '+fmt(target):'Fußweg prüfen'
  const alerts=valid?disruptions(data.alerts,target):[]
- const state=!ok?'unknown':hit?'closed':outlook(rows,target,demo||(valid&&!error&&covered(data,target)))
+ const state=!ok?'unknown':hit?'closed':outlook(rows,target,demo||(valid&&!error&&covered(data,target)),offsets)
  const upcoming=ranges.find(([a])=>a>target)
  const label={closed:'Voraussichtlich geschlossen',near:'Schließzeit unsicher',open:'Vermutlich offen',unknown:'Status unbekannt'}
  $('hero').dataset.state=state
@@ -119,7 +148,7 @@ function render(){
   return [tick]
  }).flat())
  $('windows').replaceChildren(...ranges.map(([a,b])=>el('li',fmt(a)+' – '+fmt(Math.ceil(b/m)*m))))
- $('trains').replaceChildren(...rows.filter(t=>t.time+45000>n&&(t.arrival??t.time)<n+123*m).map(t=>el('li',fmt(t.time)+' · '+t.name)))
+ $('trains').replaceChildren(...rows.filter(t=>t.time+offsets.after>n&&(t.arrival??t.time)<n+120*m+offsets.before).map(t=>el('li',fmt(t.time)+' · '+t.name)))
 }
 async function refresh(manualRequest=false){
  if(busy)return
@@ -157,7 +186,7 @@ $('demo').onclick=()=>{
  render()
  window.scrollTo(0,0)
 }
-document.querySelector('form').onsubmit=e=>{
+$('manualForm').onsubmit=e=>{
  e.preventDefault()
  const n=Math.floor(now()/m)*m
  for(let i=0;i<120&&!demo;i++){
