@@ -100,7 +100,12 @@ function render(){
  parts=timeline(ranges,n)
  bar.replaceChildren(...parts.map(({a,b,closed})=>{
   const e=el('i','')
-  e.className=closed?'closure':'gap'
+  const mint=!closed&&(demo||(valid&&!error&&covered(data,a)&&covered(data,b)&&
+   !data.alerts.some(alert=>alert.impactPeriod?.some(period=>{
+    const start=Date.parse(period.start)
+    return start>a&&start<b&&disruptions([alert],start).length
+   }))))
+  e.className=closed?'closure':mint?'gap mint':'gap'
   e.style.left=Math.max(0,(a-n)/(120*m)*100)+'%'
   e.style.right=Math.max(0,(n+120*m-b)/(120*m)*100)+'%'
   return e
