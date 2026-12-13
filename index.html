@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fasanerie Schranken Monitor</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+<header><b><i></i> Fasanerie Schranken Monitor</b><span>München</span></header>
+<main>
+<h1>Bahnübergang Fasanerie</h1>
+<section id="hero" class="hero">
+<label>Fußweg <input id="walk" type="number" min="0" max="60" value="5" required> Min.</label>
+<div id="eta">Bei Ankunft</div>
+<h2 id="status" aria-live="polite">Status unbekannt</h2>
+<div id="detail">Keine Messung der Schranke</div>
+</section>
+<p class="notice">Nur zur Wegeplanung. Niemals als Freigabe zum Überqueren verwenden.</p>
+<p id="alerts"></p>
+<div class="tools"><small id="source" role="status">Zugdaten werden geladen …</small><button id="reload">Aktualisieren</button></div>
+<section>
+<h2><em>S1</em> Ab Fasanerie</h2>
+<div class="grid">
+<article><b>Innenstadt</b><div id="city"></div></article>
+<article><b>Freising / Flughafen</b><div id="north"></div></article>
+</div>
+<small>Zusätzlichen Weg zum Bahnsteig einplanen. Alle Zeiten in München.</small>
+</section>
+<section>
+<h2>Nächste 120 Minuten</h2>
+<div id="bar" tabindex="0" role="group" aria-label="Zeitfenster mit den Pfeiltasten auswählen" aria-describedby="interval"></div><div id="ticks"></div>
+<div id="interval" role="status"></div>
+<small><span class="dot"></span> Geschätzt geschlossen · Grau bedeutet unbekannt</small>
+<details><summary>Schließzeiten ansehen</summary><ul id="windows"></ul></details>
+</section>
+<section>
+<details><summary>Erfasste Züge und eigene Durchfahrten</summary>
+<ul id="trains"></ul>
+<form><label>Durchfahrt <input type="time" id="extra" required></label> <button>Hinzufügen</button></form>
+<p id="info" role="status"></p><button id="clear">Eigene Zeiten löschen</button></details>
+<p>Schätzung ab 3 Minuten vor Ankunft bis 45 Sekunden nach Abfahrt bzw. Durchfahrt. Die Zeiten beruhen auf Beobachtungen. Durchfahrten werden anhand der Streckenlänge zwischen Halten geschätzt.</p>
+<p>Grün ist eine Schätzung aus den erfassten Fahrten. Nahe einer Schließzeit bleibt die Prognose unsicher. Bei Störungen oder Datenlücken kann sie entfallen. <a href="https://karte.bahn.de/de/region/DB_SBahn_Muenchen">Störungskarte der S-Bahn München</a></p>
+<p>Erfasst werden Halte vor Ort und ausgewählte Zugläufe über Freising. Güterzüge, Umleitungen und weitere Fahrten können fehlen. Auch aktuelle Abfragen können reine Fahrplandaten enthalten.</p>
+<button id="demo">Beispieldaten testen</button>
+</section>
+<footer><p><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a></p>Daten von <a href="https://transitous.org/sources/">Transitous · Quellen und Lizenzen</a> und <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkenden</a><p>Fahrplandaten u. a. von <a href="https://www.opendata-oepnv.de/">DELFI</a> unter <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Für Fasanerie Schranken Monitor gefiltert, zusammengeführt und um eigene Schätzungen ergänzt.</p><a href="https://github.com/watschi/fasanerie-schranken-monitor">Quellcode · Codex</a> · <a href="https://github.com/watschi/fasanerie-schranken-monitor/blob/main/LICENSE">MIT-Lizenz</a></footer>
+</main></html>

@@ -1,0 +1,25 @@
+name: App und Docker testen
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test *.test.mjs
+      - name: Compose und Proxy-Netz testen
+        run: |
+          echo CONTACT=test@example.invalid > .env
+          echo NPM_NETWORK=proxy-test >> .env
+          docker network create proxy-test
+          docker compose config --quiet
+          docker compose -f compose.yaml -f compose.npm.yaml up --build --wait --wait-timeout 90
+          node smoke.mjs
+          docker compose -f compose.yaml -f compose.npm.yaml down

@@ -1,0 +1,22 @@
+services:
+  fasanerie-schranken-monitor:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64
+    ports:
+      - "127.0.0.1:${RADAR_PORT:-3000}:3000"
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      NODE_ENV: production
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "2"

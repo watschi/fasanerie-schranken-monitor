@@ -1,0 +1,8 @@
+services:
+  fasanerie-schranken-monitor:
+    networks:
+      - proxy
+networks:
+  proxy:
+    external: true
+    name: "${NPM_NETWORK:?NPM_NETWORK in .env setzen}"
